@@ -63,7 +63,7 @@ function rmrf(p){ if(fs.existsSync(p)) fs.rmSync(p,{recursive:true,force:true});
   fs.mkdirSync(path.join(ROOT,'trucks'),{recursive:true});
   fs.mkdirSync(path.join(ROOT,'img','trucks'),{recursive:true});
 
-  const sitemap = [`${SITE}/`, `${SITE}/trucks/`, `${SITE}/privacy.html`];
+  const sitemap = [`${SITE}/`, `${SITE}/trucks/`, `${SITE}/lease-purchase-trucking-jobs-indiana/`, `${SITE}/privacy.html`];
   const cards = [];
   let built = 0;
 
@@ -152,7 +152,7 @@ ${FOOTER}
   }
 
   const idxTitle='Available $0 Down Lease Purchase Semi Trucks | Valor Logistics';
-  const idxDesc=`Browse ${built} available $0 down lease-purchase semi trucks from Valor Logistics. Fixed weekly payments, no large upfront cost, and a clear path to ownership for CDL-A drivers.`;
+  const idxDesc=`Available $0 down lease-to-own semi trucks at Valor Logistics. Weekly payments $425\u2013$575, up to 82% of gross, paid Fridays. See current units and apply.`;
   const idx=`<!doctype html>
 <html lang="en">
 <head>
@@ -173,7 +173,10 @@ ${FONTS}
 ${HEADER}
 <main class="wrap" style="padding-top:36px">
   <h1>Available $0 Down Lease Purchase Semi Trucks</h1>
-  <p class="sub">${built} trucks ready now · Fixed weekly payments · $0 down · A clear path to ownership for CDL-A drivers.</p>
+  <p class="sub">${built?`${built} truck${built===1?'':'s'} ready now`:'New units are added here as they come available'} · $0 down · $425\u2013$575/week · up to 82% of gross, paid every Friday.</p>
+  <h2 style="font-family:'Marcellus',serif;font-weight:400;font-size:clamp(1.3rem,2.6vw,1.7rem);margin:22px 0 8px;color:#fff">Available $0 down lease purchase trucks.</h2>
+  <p class="lede" style="max-width:780px;margin-top:0">Every unit below is ready for a Class A CDL driver to lease to own: $0 down, payments of $425\u2013$575 per week, up to 82% of gross, paid every Friday. We run dry van and refrigerated freight out of Indianapolis, Indiana, hiring across 23 states. See a truck you like? Apply in a few minutes or call <a href="tel:+13175160653">(317) 516-0653</a> \u2014 no pressure, no obligation. No SAP drivers, please.</p>
+  <p style="margin:12px 0 0;font-size:14px"><a href="/lease-purchase-trucking-jobs-indiana/">Lease purchase truck driving jobs in Indiana \u2192</a></p>
   <div class="tgrid">
   ${cards.join('\n  ')}
   </div>
